@@ -1,0 +1,5 @@
+{
+  "name": "Monolith MC Server Manager",
+  "description": "Minecraft VLA 서버를 위한 고성능 관리 대시보드입니다. 실시간 상태 모니터링, 콘솔 제어 및 플레이어 관리를 제공합니다.",
+  "requestFramePermissions": []
+}
