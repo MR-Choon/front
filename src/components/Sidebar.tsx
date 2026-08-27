@@ -3,8 +3,6 @@ import {
   LayoutDashboard, 
   Terminal, 
   Users, 
-  Puzzle, 
-  Settings, 
   HelpCircle, 
   Zap 
 } from 'lucide-react';
@@ -23,7 +21,6 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
     { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
     { id: 'console', label: '콘솔', icon: Terminal },
     { id: 'players', label: '플레이어', icon: Users },
-    { id: 'settings', label: '설정', icon: Settings },
   ];
 
   return (

@@ -5,16 +5,17 @@ import { ServerStats } from '../types';
 
 interface HeaderProps {
   stats: ServerStats;
+  onRefresh?: () => void;
 }
 
 /**
  * 헤더 컴포넌트: 서버의 실시간 상태 요약과 전원 제어 버튼을 포함합니다.
  */
-export default function Header({ stats }: HeaderProps) {
+export default function Header({ stats, onRefresh }: HeaderProps) {
   return (
     <header className="h-16 sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-outline-variant/15 flex items-center justify-between px-8 font-headline">
       <div className="flex items-center gap-8">
-        <span className="text-lg font-black text-on-surface uppercase tracking-tight">Server Node 01</span>
+        <span className="text-lg font-black text-on-surface uppercase tracking-tight">{stats.serverName}</span>
         
         {/* 실시간 리소스 요약 (데스크탑 전용) */}
         <div className="hidden lg:flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest">
@@ -36,7 +37,11 @@ export default function Header({ stats }: HeaderProps) {
       <div className="flex items-center gap-6">
         {/* 유틸리티 버튼 */}
         <div className="flex items-center gap-2">
-          <button className="p-2 text-on-surface-variant hover:text-on-surface transition-colors">
+          <button 
+            onClick={onRefresh}
+            className="p-2 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-low rounded-lg"
+            title="통계 갱신"
+          >
             <RefreshCw size={18} />
           </button>
           <div className="relative">

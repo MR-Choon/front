@@ -8,14 +8,18 @@ export type ServerStatus = 'online' | 'offline' | 'starting' | 'stopping';
 
 // 플레이어 정보 타입 정의
 export interface Player {
-  id: string;
+  id?: string;
   name: string;
-  uuid: string;
-  rank: 'Admin' | 'Moderator' | 'Player';
-  joinedAt: string;
-  location: string;
-  isOnline: boolean;
-  avatarUrl: string;
+  uuid?: string;
+  rank?: 'Admin' | 'Moderator' | 'Player';
+  joinedAt?: string;
+  location?: string;
+  isOnline?: boolean;
+  avatarUrl?: string;
+  playTime?: number;
+  walkDist?: number;
+  deaths?: number;
+  lastSeen?: string;
 }
 
 // 서버 로그 타입 정의
@@ -27,6 +31,7 @@ export interface LogEntry {
 
 // 서버 리소스 통계 타입 정의
 export interface ServerStats {
+  serverName: string;
   cpuUsage: number;
   ramUsage: number;
   ramTotal: number;
